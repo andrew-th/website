@@ -1,10 +1,5 @@
-build:
-	npm install
-	npm run build
-
 test:
-	npm install
-	npm start
+	firefox index.html
 
 prod:
 	rsync -a build/ andrew@andrewheare.net:public 
