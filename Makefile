@@ -1,10 +1,8 @@
-build:
-	npm install
-	npm run build
-
 test:
-	npm install
-	npm start
+	firefox index.html
+
+dry-run:
+	rsync -av --dry-run public/ andrew@andrewheare.net:public
 
 prod:
-	rsync -a build/ andrew@andrewheare.net:public 
+	rsync -av public/ andrew@andrewheare.net:public 
