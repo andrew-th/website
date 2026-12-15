@@ -1,8 +1,10 @@
 test:
-	firefox index.html
+	firefox http://localhost:4000/ &
+	JEKYLL_ENV=development jekyll serve
 
 dry-run:
-	rsync -av --dry-run public/ andrew@andrewheare.net:public
+	rsync -av --dry-run _site/ andrew@andrewheare.net:public
 
 prod:
-	rsync -av public/ andrew@andrewheare.net:public 
+	JEKYLL_ENV=production bundle exec jekyll build
+	rsync -av _site/ andrew@andrewheare.net:public 
